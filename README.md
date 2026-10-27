@@ -11,6 +11,8 @@
 
 ## Description
 
+[System Guide](Docs/SystemGuide.md)
+
 ![museum_mr_user_flow_hybrid_full.svg](Docs/Images/museum_mr_user_flow_hybrid_full.svg)
 
 ## Using
