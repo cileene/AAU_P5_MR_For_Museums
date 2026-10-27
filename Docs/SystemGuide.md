@@ -51,7 +51,7 @@ Assets/
     core/        EventSystem (static, partial). The only way systems talk to each other
     qr/          QrPayload, QrCodeDetector
     rooms/       RoomCatalog, RoomDefinition, ArtworkStation, RoomManager
-    alignment/   RoomFrame, StationAligner, RoomContentRoot, StationContent
+    alignment/   RoomFrame, StationAligner, StationAnchorer, RoomContentRoot, StationContent
     authoring/   StationCapture, RoomPreviewBaker, RoomScanPreview (authoring tools only)
   Data/
     Rooms/       RoomCatalog, <roomId>.asset, <roomId>_scan.json, <roomId>_<artwork>_marker.json, <roomId>_preview.asset
@@ -134,6 +134,7 @@ See section 6.
   - **QrCodeDetector**: Allowed Namespaces.
   - **RoomManager**: Catalog = `RoomCatalog`.
   - **StationAligner**: Settle Seconds, Position Offset, Yaw Offset.
+  - **StationAnchorer**: Localize Timeout Seconds, Min Position/Angle Delta.
 
 Experimental mode is **not** needed for QR tracking (verified on Quest 3S, MRUK 207). The scene permission is enough; OVRManager requests it on startup.
 
@@ -145,6 +146,8 @@ Experimental mode is **not** needed for QR tracking (verified on Quest 3S, MRUK 
 5. Scans during loading are ignored.
 
 Alignment follows the QR code for **Settle Seconds** (default 1.5 s) while its pose refines, then shows the station's content.
+
+**StationAnchorer** then drops a local spatial anchor at the QR label, like a climber placing protection, and the room content hangs off it. This corrects drift right at the artwork and brings the content back after tracking loss (headset covered or put down) without a rescan. Re-scanning replaces the anchor; leaving the room removes it. Anchors are session-only: nothing is saved or shared.
 
 ---
 
@@ -158,7 +161,7 @@ Alignment follows the QR code for **Settle Seconds** (default 1.5 s) while its p
 Over **Wi-Fi adb**, Unity's Console can't attach to the player. Use the terminal:
 
 ```
-adb logcat -d -s Unity | grep -E "\[QR\]|\[Rooms\]|\[Alignment\]|\[Capture\]|anchor trackers|Unable to fully"
+adb logcat -d -s Unity | grep -E "\[QR\]|\[Rooms\]|\[Alignment\]|\[Anchor\]|\[Capture\]|anchor trackers|Unable to fully|World Lock"
 ```
 
 - `-d` dumps what's in the buffer. Drop it to stream live.
@@ -177,6 +180,8 @@ adb logcat -d -s Unity | grep -E "\[QR\]|\[Rooms\]|\[Alignment\]|\[Capture\]|anc
 | `[Rooms] Loaded room 'test_r01'` | Room scene loaded |
 | `[Rooms] No catalog entry for '…'` | Code not in the catalog |
 | `[Alignment] Station 'test_r01/a01' aligned` | Content shown |
+| `[Anchor] Placed at label …` / `[Anchor] Localized` | Local anchor dropped at the label and holding the content |
+| `[Anchor] Tracking lost` / `regained` | Anchor temporarily not seen (e.g. headset covered); content snaps back on regain |
 | `[Capture] Saved …` | Authoring capture written (Authoring scene) |
 
 ---
@@ -191,6 +196,7 @@ adb logcat -d -s Unity | grep -E "\[QR\]|\[Rooms\]|\[Alignment\]|\[Capture\]|anc
 | `Ignored payload` | Typo in the code, or namespace not in Allowed Namespaces. |
 | `No catalog entry` | Room id or artwork id in the Room Definition doesn't match the code, or the room isn't in the RoomCatalog. |
 | `Scene '…' is not in Build Settings` | Add the room scene to Build Profiles. |
+| `[Anchor] Failed to create/localize` | The anchor couldn't be placed (poor tracking, low light). Content stays where the QR alignment put it; scan again to retry. |
 | Content appears but is offset | Label moved since capture → redo Step 3. Content placed wrong → check it against the preview in the room scene. Small constant offset → StationAligner Position/Yaw Offset. |
 | Content tilted | Shouldn't happen (alignment is yaw only). Check that `RoomContentRoot` and `Station_…` have rotation 0. |
 | Preview room not visible in editor | Gizmos off in the Scene view, `ScanPreview` not at position 0, or the baked mesh isn't assigned. |
@@ -211,7 +217,7 @@ Systems never reference each other. They raise and subscribe to events (subscrib
 | `CodeNotFound` | RoomManager | `QrPayload` |
 | `RoomLoaded` / `RoomUnloaded` | RoomManager | roomId |
 | `StationRequested` | RoomManager | roomId, `ArtworkStation`, marker `Transform` |
-| `RoomAligned` | StationAligner | roomId, room `Pose` (every frame while settling) |
+| `RoomAligned` | StationAligner, StationAnchorer | roomId, room `Pose` (every frame while settling, then when the anchor moves) |
 | `StationAligned` | StationAligner | roomId, artworkId |
 
 New features plug in by subscribing. For example, a "not found" sound listens to `CodeNotFound`, and a fade-out starts on `StationAligned`.
@@ -221,6 +227,8 @@ New features plug in by subscribing. For example, a "not found" sound listens to
 room pose = marker pose (world, live) × inverse(marker pose in room, captured)
 ```
 The rotation is flattened to yaw only. The position is then solved so the marker point itself lines up exactly, which keeps the error smallest near the artwork. `RoomFrame` defines the room's coordinate system from the floor anchor (origin on the floor, level, fixed axes). Capture, bake and alignment all use it, so they always agree.
+
+After alignment, `StationAnchorer` creates an `OVRSpatialAnchor` at the label's world pose and, while it is tracked, raises `RoomAligned` with `room pose = anchor pose × inverse(marker pose in room)`. `RoomContentRoot` doesn't know where the pose comes from: QR during settling, the anchor afterwards.
 
 ### Why the room scan isn't shipped
 At runtime only the QR code is needed. The scan is an authoring aid: you can see the space while placing content, all stations in a room share one coordinate system, and a moved label only needs a recapture. For occlusion, use Meta's Depth API (live, and handles visitors walking by) rather than a static scan.

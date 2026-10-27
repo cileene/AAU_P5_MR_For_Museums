@@ -384,6 +384,7 @@ GameObject:
   - component: {fileID: 527414084}
   - component: {fileID: 527414083}
   - component: {fileID: 527414082}
+  - component: {fileID: 527414086}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -450,6 +451,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &527414086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527414081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3da1e2c699320449cab3177a9e63a3db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::alignment.StationAnchorer
+  localizeTimeoutSeconds: 5
+  minPositionDelta: 0.002
+  minAngleDelta: 0.2
+  logAnchors: 1
 --- !u!1 &638922120
 GameObject:
   m_ObjectHideFlags: 0
