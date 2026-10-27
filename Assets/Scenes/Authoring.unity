@@ -350,7 +350,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 415147499}
-  - component: {fileID: 415147498}
+  - component: {fileID: 415147500}
   m_Layer: 0
   m_Name: RoomFramePreview
   m_TagString: Untagged
@@ -358,21 +358,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &415147498
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 415147497}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2315fc5122324f088601448f761984e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::authoring.RoomFramePreview
-  room: {fileID: 11400000, guid: 4bd089f2dd33445eba48ac2e1c28311b, type: 2}
-  markerColor: {r: 0, g: 1, b: 1, a: 1}
-  markerSize: 0.07
 --- !u!4 &415147499
 Transform:
   m_ObjectHideFlags: 0
@@ -388,6 +373,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &415147500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415147497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae61f2558cd0f4832b0486ffcb169fce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::authoring.RoomPreviewBaker
+  room: {fileID: 11400000, guid: 4bd089f2dd33445eba48ac2e1c28311b, type: 2}
+  includeCeiling: 0
+  includeGlobalMesh: 1
 --- !u!1 &474435827
 GameObject:
   m_ObjectHideFlags: 0
@@ -1644,7 +1644,7 @@ MonoBehaviour:
     <TrackableRemoved>k__BackingField:
       m_PersistentCalls:
         m_Calls: []
-    DataSource: 3
+    DataSource: 0
     RoomIndex: -1
     RoomPrefabs:
     - {fileID: 5618556046422172173, guid: 4b454e8ccd6764ccdbcd91586969863f, type: 3}
