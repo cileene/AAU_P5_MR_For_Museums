@@ -48,7 +48,7 @@ Format: `<namespace>/<room>` or `<namespace>/<room>/<artwork>`
 ```
 Assets/
   Scripts/
-    core/        EventSystem (static, partial). The only way systems talk to each other
+    core/        EventSystem (static). All events, grouped by system. The only way systems talk to each other
     qr/          QrPayload, QrCodeDetector
     rooms/       RoomCatalog, RoomDefinition, ArtworkStation, RoomManager
     alignment/   RoomFrame, StationAligner, StationAnchorer, RoomContentRoot, StationContent
@@ -209,7 +209,7 @@ adb logcat -d -s Unity | grep -E "\[QR\]|\[Rooms\]|\[Alignment\]|\[Anchor\]|\[Ca
 ## 8. For developers
 
 ### Events (`core.EventSystem`)
-Systems never reference each other. They raise and subscribe to events (subscribe in `OnEnable`, unsubscribe in `OnDisable`). Each feature declares its events in its own partial file.
+Systems never reference each other. They raise and subscribe to events (subscribe in `OnEnable`, unsubscribe in `OnDisable`). All events are declared in `Assets/Scripts/core/EventSystem.cs`, grouped by system.
 
 | Event | Raised by | Payload |
 |---|---|---|

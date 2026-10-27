@@ -43,7 +43,7 @@ This project is event driven. Decoupling is king. This is not a preference; ever
 - Systems communicate ONLY through the static `core.EventSystem` (`Assets/Scripts/core/EventSystem.cs`). No direct references between systems, no `FindObjectOfType`/singleton lookups to reach into another system, no cross-system `[SerializeField]` wiring.
 - A system raises events about what happened (e.g. a QR code was detected, a room finished loading, a station was aligned). Other systems subscribe and react. The raiser never knows who listens.
 - Default to the passive side subscribing to events over the active side holding a reference and calling into it. Only reach for a direct reference inside a single feature (e.g. a component and its own child objects).
-- `EventSystem` is a `partial` class: declare a feature's events in its own partial file next to that feature, rather than growing one central file.
+- All events live in the single `EventSystem.cs`, grouped by system under a comment header (QR, Rooms, Alignment, …). Add a new system's events as a new group there.
 - Subscribe in `OnEnable`, unsubscribe in `OnDisable`, so loading and unloading room scenes never leaves dangling handlers.
 - New features plug in by subscribing to existing events or adding new ones, not by editing other systems.
 
