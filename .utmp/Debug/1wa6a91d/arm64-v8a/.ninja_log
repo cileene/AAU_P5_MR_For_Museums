@@ -1,0 +1,12 @@
+# ninja log v5
+2	177	1793101451248608228	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	57b568d644c6caa
+178	260	1793101451319744858	/Users/nickjerlung/UNITY/PROJECTS/AAU/AAU_P5_MR_For_Museums/Library/PramData/AndroidApplicationController/Cache/com.DefaultCompany.AAU_P5_MR_For_Museums/gradle-project/unityLibrary/build/intermediates/cxx/Debug/1wa6a91d/obj/arm64-v8a/libswappywrapper.so	dd5bb6abdb88094a
+1	764	1793101451829683256	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	dadca0f0aa63456b
+1	778	1793101451844485166	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	9719244755c1d911
+2	781	1793101451846523005	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	66da0041942be0d6
+1	784	1793101451851469850	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	c084ff6b16334046
+1	813	1793101451881593381	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	b939bb1e46f702fb
+2	846	1793101451914341543	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	2c7d76dd7db4f389
+1	864	1793101451930751374	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	25fc9c40fbb7ee4b
+0	888	1793101451954708724	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	eab6a9bb87f24de2
+888	937	1793101452005090304	/Users/nickjerlung/UNITY/PROJECTS/AAU/AAU_P5_MR_For_Museums/Library/PramData/AndroidApplicationController/Cache/com.DefaultCompany.AAU_P5_MR_For_Museums/gradle-project/unityLibrary/build/intermediates/cxx/Debug/1wa6a91d/obj/arm64-v8a/libgame.so	efd845dc80165cdf
