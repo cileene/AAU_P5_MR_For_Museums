@@ -15,14 +15,16 @@ Scope: ONE artwork in ONE room. The architecture must not block scaling to many 
 ## Architecture
 
 ### Alignment
-- QR codes are MRUK trackables (Scene Settings > Tracker Configuration > QR Code Tracking; experimental). They identify a location and give a 6DoF pose.
+- QR codes are MRUK trackables (Scene Settings > Tracker Configuration > QR Code Tracking). They identify a location and give a 6DoF pose. Verified on Quest 3S with MRUK 207: works without experimental mode (only scene permission), also from a phone screen.
 - Content is authored in "model space" against a room scan exported once as MRUK JSON (`SaveSceneToJsonString`), loaded in the editor with Data Source = Json.
 - Runtime: `contentRoot = detectedMarkerPose * inverse(markerPoseInModel)`, constrained to yaw only.
 - Optionally attach an `OVRSpatialAnchor` after alignment to keep content locked while QR tracking is off.
 - Keep content within ~3 m of its marker (drift grows with distance), so each artwork gets its own marker.
 
 ### Museum -> Room -> Artwork station
-- QR payloads: `dmd/<roomId>` (optional room code at the entrance) or `dmd/<roomId>/<artworkId>` (artwork label). Ignore any payload without the `dmd` prefix.
+- QR payloads: `<namespace>/<roomId>` (optional room code at the entrance) or `<namespace>/<roomId>/<artworkId>` (artwork label). The namespace is `dmd` for the museum and `test` for test setups; only namespaces on the detector's Inspector allowlist are accepted, everything else is ignored.
+- Room ids are namespaced as `<namespace>_<roomId>` (e.g. `test_r01`), which is also the room's scene name.
+- Poses taken from a room scan (marker poses) are stored relative to a gravity-aligned room frame derived from the floor anchor (`RoomFrame`), never in raw world/tracking coordinates.
 - An artwork code loads its room if it isn't loaded, then aligns precisely at the station. A room code just loads the room early.
 - `RoomManager` tracks `currentRoomId`. Same room: align only. Different room: unload old, load new additively (scene name = `roomId`), then align. Guard duplicate scans with an `isLoading` flag.
 - Data: `RoomDefinition` ScriptableObject (roomId, scene ref, stations[]); `ArtworkStation` (artworkId, markerPoseInRoom, content ref). No Addressables in the prototype.

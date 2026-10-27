@@ -77,3 +77,8 @@ crashlytics-build.properties
 .DS_Store
 .idea/
 .utmp/
+
+# Unity crash leftovers
+mono_crash.*
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
