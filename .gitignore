@@ -76,3 +76,4 @@ crashlytics-build.properties
 # OS / IDE
 .DS_Store
 .idea/
+.utmp/
