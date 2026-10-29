@@ -95,7 +95,14 @@ namespace authoring
                 yield break;
             }
 
-            var room = MRUK.Instance != null ? MRUK.Instance.GetCurrentRoom() : null;
+            // GetCurrentRoom falls back to the first stored room when the headset is in none, which could be a scan of another place.
+            if (!SpaceSetupPrompt.IsInsideLoadedRoom())
+            {
+                Debug.LogError("[Capture] Headset is not inside any scanned room. Run Space Setup here and restart the app.");
+                yield break;
+            }
+
+            var room = MRUK.Instance.GetCurrentRoom();
             if (!RoomFrame.TryGet(room, out var frame))
             {
                 Debug.LogError("[Capture] No room with a floor loaded. Run Space Setup and check MRUK Data Source = Device.");

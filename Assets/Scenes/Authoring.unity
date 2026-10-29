@@ -514,8 +514,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae61f2558cd0f4832b0486ffcb169fce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::authoring.RoomPreviewBaker
-  room: {fileID: 11400000, guid: 4bd089f2dd33445eba48ac2e1c28311b, type: 2}
-  includeCeiling: 0
+  room: {fileID: 11400000, guid: f9b98119194ac4a54be36b3d33bde250, type: 2}
+  includeCeiling: 1
   includeGlobalMesh: 1
 --- !u!1 &474435827
 GameObject:
@@ -1553,6 +1553,7 @@ GameObject:
   - component: {fileID: 1724687089}
   - component: {fileID: 1724687088}
   - component: {fileID: 1724687087}
+  - component: {fileID: 1724687091}
   m_Layer: 0
   m_Name: StationCapture
   m_TagString: Untagged
@@ -1706,6 +1707,19 @@ Transform:
   - {fileID: 310041768}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1724687091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724687086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 549d2cdcbf933453fac4848dc4828909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::authoring.SpaceSetupPrompt
+  checkDelaySeconds: 3
 --- !u!1 &1939813615
 GameObject:
   m_ObjectHideFlags: 0
@@ -1790,7 +1804,7 @@ MonoBehaviour:
     - {fileID: 5618556046422172173, guid: 31818101cde292945ab80af5d14bec54, type: 3}
     - {fileID: 5618556046422172173, guid: c2bd5595e9fe2493a92d4bc0bb264603, type: 3}
     SceneJsons:
-    - {fileID: 4900000, guid: 8be399b6e5e8e471586ee448296783d5, type: 3}
+    - {fileID: 4900000, guid: ef21517c4bb34464ba34bd5f246dc0d9, type: 3}
     LoadSceneOnStartup: 1
     EnableHighFidelityScene: 0
     SeatWidth: 0.6
