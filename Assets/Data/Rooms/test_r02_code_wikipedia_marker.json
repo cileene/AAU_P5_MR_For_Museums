@@ -1,0 +1,16 @@
+{
+    "payload": "http://en.m.wikipedia.org",
+    "roomId": "test_r02",
+    "artworkId": "",
+    "markerPositionInRoom": {
+        "x": 0.2710183262825012,
+        "y": 0.9523972272872925,
+        "z": 0.45410022139549255
+    },
+    "markerEulerInRoom": {
+        "x": 271.819091796875,
+        "y": 233.7750701904297,
+        "z": 288.9779357910156
+    },
+    "capturedAt": "2026-10-30T00:07:18"
+}

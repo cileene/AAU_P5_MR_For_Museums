@@ -5,12 +5,13 @@ using UnityEngine;
 namespace qr
 {
     /// <summary>
-    /// Listens to MRUK QR trackables and raises EventSystem.QrCodeScanned each time an allowed code comes into view.
+    /// Listens to MRUK QR trackables and raises EventSystem.QrCodeScanned each time an allowed code comes into view,
+    /// or EventSystem.UnknownQrCodeScanned for any other payload.
     /// Requires MRUK > Scene Settings > Tracker Configuration > QR Code Tracking.
     /// </summary>
     public class QrCodeDetector : MonoBehaviour
     {
-        [Tooltip("First payload segment must be one of these; everything else is ignored.")]
+        [Tooltip("First payload segment must be one of these; everything else is raised as an unknown code.")]
         [SerializeField] List<string> allowedNamespaces = new() { "dmd", "test" };
 
         [SerializeField] bool logDetections = true;
@@ -95,9 +96,10 @@ namespace qr
                     if (logDetections) Debug.Log($"[QR] Scanned '{payload}' (room {payload.RoomId}, artwork {payload.ArtworkId ?? "-"})");
                     core.EventSystem.RaiseQrCodeScanned(payload, trackable.transform);
                 }
-                else if (logDetections)
+                else
                 {
-                    Debug.Log($"[QR] Ignored payload '{trackable.MarkerPayloadString}'");
+                    if (logDetections) Debug.Log($"[QR] Unknown payload '{trackable.MarkerPayloadString}'");
+                    core.EventSystem.RaiseUnknownQrCodeScanned(trackable.MarkerPayloadString, trackable.transform);
                 }
             }
         }

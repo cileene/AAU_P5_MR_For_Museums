@@ -15,6 +15,12 @@ namespace core
         public static event Action<QrPayload, Transform> QrCodeScanned;
         public static void RaiseQrCodeScanned(QrPayload payload, Transform marker) => QrCodeScanned?.Invoke(payload, marker);
 
+        /// <summary>
+        /// A QR code that isn't in our payload format came into view (e.g. a museum label URL). Raw payload and live marker.
+        /// </summary>
+        public static event Action<string, Transform> UnknownQrCodeScanned;
+        public static void RaiseUnknownQrCodeScanned(string raw, Transform marker) => UnknownQrCodeScanned?.Invoke(raw, marker);
+
         // ---------------------------------------------------------------- Rooms
 
         /// <summary>A scanned code has no matching room or station in the catalog.</summary>
