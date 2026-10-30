@@ -24,6 +24,14 @@ namespace authoring
         [SerializeField] Color markerColor = Color.cyan;
         [SerializeField] float markerSize = 0.07f;
 
+        [SerializeField] bool showLabels = true;
+        [Tooltip("Label height above its marker, in metres.")]
+        [SerializeField] float labelOffset = 0.08f;
+
+#if UNITY_EDITOR
+        GUIStyle labelStyle;
+#endif
+
         void OnDrawGizmos()
         {
             Gizmos.matrix = transform.localToWorldMatrix;
@@ -53,6 +61,14 @@ namespace authoring
                     var pose = station.MarkerPoseInRoom;
                     Gizmos.matrix = transform.localToWorldMatrix * Matrix4x4.TRS(pose.position, pose.rotation, Vector3.one);
                     Gizmos.DrawCube(Vector3.zero, new Vector3(markerSize, markerSize, 0.01f));
+#if UNITY_EDITOR
+                    if (showLabels)
+                    {
+                        labelStyle ??= new GUIStyle(UnityEditor.EditorStyles.boldLabel);
+                        labelStyle.normal.textColor = markerColor;
+                        UnityEditor.Handles.Label(transform.TransformPoint(pose.position + Vector3.up * labelOffset), station.artworkId, labelStyle);
+                    }
+#endif
                 }
             }
 

@@ -514,7 +514,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae61f2558cd0f4832b0486ffcb169fce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::authoring.RoomPreviewBaker
-  room: {fileID: 11400000, guid: f9b98119194ac4a54be36b3d33bde250, type: 2}
+  room: {fileID: 11400000, guid: fd8bae7784c1f4b2c89ff6a2f235cde2, type: 2}
   includeCeiling: 1
   includeGlobalMesh: 1
 --- !u!1 &474435827
@@ -1804,7 +1804,7 @@ MonoBehaviour:
     - {fileID: 5618556046422172173, guid: 31818101cde292945ab80af5d14bec54, type: 3}
     - {fileID: 5618556046422172173, guid: c2bd5595e9fe2493a92d4bc0bb264603, type: 3}
     SceneJsons:
-    - {fileID: 4900000, guid: ef21517c4bb34464ba34bd5f246dc0d9, type: 3}
+    - {fileID: 4900000, guid: 1bf7f29f5aa3445db9d79573f5e1db0b, type: 3}
     LoadSceneOnStartup: 1
     EnableHighFidelityScene: 0
     SeatWidth: 0.6

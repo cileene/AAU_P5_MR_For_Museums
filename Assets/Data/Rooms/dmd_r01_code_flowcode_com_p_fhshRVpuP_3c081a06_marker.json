@@ -1,0 +1,16 @@
+{
+    "payload": "https://flowcode.com/p/fhshRVpuP",
+    "roomId": "dmd_r01",
+    "artworkId": "",
+    "markerPositionInRoom": {
+        "x": 2.8451900482177734,
+        "y": 1.2742762565612793,
+        "z": 1.5111767053604126
+    },
+    "markerEulerInRoom": {
+        "x": 0.3906373679637909,
+        "y": 269.14111328125,
+        "z": 359.800537109375
+    },
+    "capturedAt": "2026-10-30T10:43:33"
+}

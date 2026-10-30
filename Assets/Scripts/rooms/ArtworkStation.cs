@@ -11,6 +11,9 @@ namespace rooms
     {
         public string artworkId;
 
+        [Tooltip("QR payload captured for this marker (from the authoring capture). Re-imports match on it.")]
+        public string qrPayload;
+
         [Tooltip("Marker position relative to the room frame (from the authoring capture).")]
         public Vector3 markerPositionInRoom;
 

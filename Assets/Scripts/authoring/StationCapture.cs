@@ -131,13 +131,22 @@ namespace authoring
             if (savedSound) savedSound.Play();
         }
 
-        // "https://museum.dk/art/123?x=1" -> "museum_dk_art_123_x_1", capped to the last 60 characters.
+        // "https://museum.dk/art/123?x=1" -> "museum_dk_art_123_x_1_<hash>", readable part capped to the last 60 characters.
+        // The hash of the full payload keeps names unique: headset storage ignores case, so "…r…" and "…R…" would collide.
         static string FileSafe(string raw)
         {
             var s = Regex.Replace(raw, "^[a-zA-Z]+://", "");
             s = Regex.Replace(s, "[^A-Za-z0-9]+", "_").Trim('_');
             if (s.Length > 60) s = s.Substring(s.Length - 60);
-            return s.Length > 0 ? s : "empty";
+            return $"{(s.Length > 0 ? s : "empty")}_{StableHash(raw):x8}";
+        }
+
+        // FNV-1a, stable across runs and platforms (string.GetHashCode isn't).
+        static uint StableHash(string text)
+        {
+            var hash = 2166136261u;
+            foreach (var c in text) hash = (hash ^ c) * 16777619u;
+            return hash;
         }
     }
 }

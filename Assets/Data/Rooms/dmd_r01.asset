@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98a1c8264481742bca4ef142c7ea1d62, type: 3}
+  m_Name: dmd_r01
+  m_EditorClassIdentifier: Assembly-CSharp::rooms.RoomDefinition
+  roomId: dmd_r01
+  sceneName: 
+  stations:
+  - artworkId: fhsU1axvG
+    qrPayload: https://flowcode.com/p/fhsU1axvG
+    markerPositionInRoom: {x: 2.5848901, y: 1.2507545, z: 1.3506424}
+    markerEulerInRoom: {x: 0.273725, y: 270.56708, z: 359.71277}
+  - artworkId: fhsUAaxvG
+    qrPayload: https://flowcode.com/p/fhsUAaxvG
+    markerPositionInRoom: {x: 2.7975097, y: 1.2235243, z: 8.61476}
+    markerEulerInRoom: {x: 0.70484036, y: 270.09256, z: 0.22095789}
+  - artworkId: fhsUBaxvG
+    qrPayload: https://flowcode.com/p/fhsUBaxvG
+    markerPositionInRoom: {x: 2.7950268, y: 0.6849733, z: 8.513623}
+    markerEulerInRoom: {x: 1.9260224, y: 269.5935, z: 0.6669655}
+  - artworkId: fhsUFaxvG
+    qrPayload: https://flowcode.com/p/fhsUFaxvG
+    markerPositionInRoom: {x: 2.6377578, y: 0.78943235, z: -7.0969586}
+    markerEulerInRoom: {x: 0.37423643, y: 271.46417, z: 0.29222208}
+  - artworkId: fhsURaxvG
+    qrPayload: https://flowcode.com/p/fhsURaxvG
+    markerPositionInRoom: {x: 0.41317096, y: 1.3962034, z: 8.979223}
+    markerEulerInRoom: {x: 0.39413607, y: 178.42508, z: 1.0838557}
+  - artworkId: fhsUdaxvG
+    qrPayload: https://flowcode.com/p/fhsUdaxvG
+    markerPositionInRoom: {x: 2.9988747, y: 1.2012086, z: -5.927145}
+    markerEulerInRoom: {x: 1.4447949, y: 269.46988, z: 359.22476}
+  - artworkId: fhsUhaxvG
+    qrPayload: https://flowcode.com/p/fhsUhaxvG
+    markerPositionInRoom: {x: 2.5174437, y: 2.0622604, z: 1.3630035}
+    markerEulerInRoom: {x: 0.09653117, y: 270.32544, z: 0.74533075}
+  - artworkId: fhsUpaxvG
+    qrPayload: https://flowcode.com/p/fhsUpaxvG
+    markerPositionInRoom: {x: 2.594202, y: 1.2478185, z: -2.2526073}
+    markerEulerInRoom: {x: 1.2242917, y: 268.27847, z: 359.03537}
+  - artworkId: fhsUyaxvG
+    qrPayload: https://flowcode.com/p/fhsUyaxvG
+    markerPositionInRoom: {x: 2.6463962, y: 1.2777767, z: -4.7182612}
+    markerEulerInRoom: {x: 0.28213176, y: 269.56668, z: 359.2727}
+  - artworkId: fhsh6VpuP
+    qrPayload: https://flowcode.com/p/fhsh6VpuP
+    markerPositionInRoom: {x: 2.636978, y: 0.7894504, z: -7.036188}
+    markerEulerInRoom: {x: 0.42743322, y: 270.78433, z: 359.6603}
+  - artworkId: fhshDVpuP
+    qrPayload: https://flowcode.com/p/fhshDVpuP
+    markerPositionInRoom: {x: 2.5039456, y: 1.2065212, z: 7.414813}
+    markerEulerInRoom: {x: 0.8212674, y: 269.06006, z: 1.3344576}
+  - artworkId: fhshQVpuP
+    qrPayload: https://flowcode.com/p/fhshQVpuP
+    markerPositionInRoom: {x: 2.5047526, y: 1.240047, z: -2.2199807}
+    markerEulerInRoom: {x: 359.96198, y: 269.16132, z: 359.55304}
+  - artworkId: fhshRVpuP
+    qrPayload: https://flowcode.com/p/fhshRVpuP
+    markerPositionInRoom: {x: 2.84519, y: 1.2742763, z: 1.5111767}
+    markerEulerInRoom: {x: 0.39063737, y: 269.1411, z: 359.80054}
+  - artworkId: fhshWVpuP
+    qrPayload: https://flowcode.com/p/fhshWVpuP
+    markerPositionInRoom: {x: 2.999675, y: 1.2125343, z: -5.7661166}
+    markerEulerInRoom: {x: 0.9919536, y: 269.83743, z: 0.60523516}
+  - artworkId: fhsheVpuP
+    qrPayload: https://flowcode.com/p/fhsheVpuP
+    markerPositionInRoom: {x: 2.5648215, y: 2.078509, z: 1.4117184}
+    markerEulerInRoom: {x: 0.3213561, y: 269.53265, z: 0.41593632}
+  - artworkId: fhshvVpuP
+    qrPayload: https://flowcode.com/p/fhshvVpuP
+    markerPositionInRoom: {x: 0.37666678, y: 1.3857695, z: 9.091555}
+    markerEulerInRoom: {x: 0.39413607, y: 178.42508, z: 1.0838557}
