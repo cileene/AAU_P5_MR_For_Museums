@@ -43,6 +43,7 @@ public class OutlineSelection : MonoBehaviour
                 highlight = null;
             }
         }
+        
 
         // Selection
         if (Input.GetMouseButtonDown(0))
