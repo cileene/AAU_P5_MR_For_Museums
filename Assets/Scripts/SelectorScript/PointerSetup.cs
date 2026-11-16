@@ -6,7 +6,10 @@ using UnityEngine.Serialization;
 public class PointerSetup : MonoBehaviour
 {
     [SerializeField] private bool inputIsMouse;
-    private GameObject pointerScriptHolder;
+    private GameObject _pointerScriptHolder;
+    private GameObject _animationHandlerHolder;
+    public LayerMask selectableLayer;
+    [SerializeField] private float outlineWidth = 10;
 
     private void Start()
     {
@@ -16,21 +19,38 @@ public class PointerSetup : MonoBehaviour
             return;
         } //TODO: Implement checking for other types of cameras
         
-        pointerScriptHolder = new GameObject();
+        _pointerScriptHolder = new GameObject();
+        _animationHandlerHolder = new GameObject();
         
-        foreach (var obj in GameObject.FindGameObjectsWithTag("Selectable"))
+        
+        foreach (var obj in FindSelectableObjects())
         {
-            if (!obj.TryGetComponent(out Outline outline)) outline = obj.AddComponent<Outline>();
+            var outline = obj.AddComponent<Outline>();
+            outline.OutlineWidth = outlineWidth;
             outline.enabled = false;
         }
+
+        _animationHandlerHolder.AddComponent<AnimationHandler>();
         
         if (inputIsMouse)
         {
-            pointerScriptHolder.AddComponent<MouseRaycaster>();
+            _pointerScriptHolder.AddComponent<MouseRaycaster>();
         }
         else
         {
             throw new NotImplementedException();
         }
+    }
+
+    private List<GameObject> FindSelectableObjects()
+    {
+        var allObjects = FindObjectsByType<GameObject>() as GameObject[];
+        List<GameObject> selectableObjects = new();
+        foreach (var obj in allObjects)
+        {
+            if (obj.layer == LayerMask.NameToLayer(selectableLayer.ToString()))
+                selectableObjects.Add(obj);
+        }
+        return selectableObjects;
     }
 }

@@ -32,6 +32,11 @@ TagManager:
   - QDSUIToggleCheckboxRadio
   - QDSUIToggleThumbnail
   - Selectable
+  - sphere
+  - cylinder
+  - Need
+  - Craft
+  - Social
   layers:
   - Default
   - TransparentFX
@@ -39,7 +44,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Selectable
   - 
   - 
   - 

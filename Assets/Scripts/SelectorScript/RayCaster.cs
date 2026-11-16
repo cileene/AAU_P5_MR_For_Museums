@@ -1,19 +1,33 @@
 using System;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Events;
 
 public abstract class Raycaster : MonoBehaviour
 {
     private GameObject _outlinedObject;
 
-    [SerializeField] private int timeToSelect = 3;
+    [SerializeField] private int timeToSelect = 2;
     private float _pointedOnTimer = 0;
+    private LayerMask _selectableLayer;
+    
 
     protected abstract Ray GetRay();
+
+    protected void Start()
+    {
+        _selectableLayer = FindAnyObjectByType<PointerSetup>().selectableLayer;
+    }
 
     protected virtual void Update()
     {
         RayCaster(GetRay());
+        
+        if (_pointedOnTimer >= timeToSelect)
+        {
+            EventManager.RaiseObjectSelected(_outlinedObject);
+            _pointedOnTimer = 0;
+        }
     }
     private void SetOutline(GameObject obj, bool enabled)
     {
@@ -23,9 +37,9 @@ public abstract class Raycaster : MonoBehaviour
         }
     }
 
-    protected virtual void RayCaster(Ray ray)
+    private void RayCaster(Ray ray)
     {
-        if (Physics.Raycast(ray, out RaycastHit hit, math.INFINITY) && hit.transform.CompareTag("Selectable"))
+        if (Physics.Raycast(ray, out RaycastHit hit, math.INFINITY, layerMask: _selectableLayer))
         {
             GameObject hitObject = hit.transform.gameObject;
             if (hitObject == _outlinedObject)
