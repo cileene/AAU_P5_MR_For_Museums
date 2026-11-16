@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::rooms.RoomCatalog
   rooms:
   - {fileID: 11400000, guid: 4bd089f2dd33445eba48ac2e1c28311b, type: 2}
+  - {fileID: 11400000, guid: f9b98119194ac4a54be36b3d33bde250, type: 2}
+  - {fileID: 11400000, guid: fd8bae7784c1f4b2c89ff6a2f235cde2, type: 2}
