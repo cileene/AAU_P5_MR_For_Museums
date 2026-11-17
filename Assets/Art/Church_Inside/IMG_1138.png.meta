@@ -1,15 +1,15 @@
 fileFormatVersion: 2
-guid: 8f2041ddeea7e482080bc9f6bbba21f3
+guid: 1648248972aa34508b9eaf102ac6b0dd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1971965742465782005
-    second: IMG_1130_0
+      213: 1813698263186480471
+    second: IMG_1138_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -49,9 +49,9 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
+  alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 2000
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -141,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_1130_0
+      name: IMG_1138_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 880
-        height: 1200
+        width: 1643
+        height: 1400
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f099e41564dd5b10800000000000000
-      internalID: 1971965742465782005
+      spriteID: 75d19f206fc8b2910800000000000000
+      internalID: 1813698263186480471
       vertices: []
       indices: 
       edges: []
