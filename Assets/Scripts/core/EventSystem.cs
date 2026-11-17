@@ -49,5 +49,13 @@ namespace core
         /// <summary>A station's alignment has settled (roomId, artworkId).</summary>
         public static event Action<string, string> StationAligned;
         public static void RaiseStationAligned(string roomId, string artworkId) => StationAligned?.Invoke(roomId, artworkId);
+
+        /// <summary>
+        /// The spatial anchor holding an aligned station started or stopped tracking (roomId, artworkId, tracked).
+        /// Also raised with false when that anchor is removed.
+        /// </summary>
+        public static event Action<string, string, bool> StationAnchorTracking;
+        public static void RaiseStationAnchorTracking(string roomId, string artworkId, bool tracked) =>
+            StationAnchorTracking?.Invoke(roomId, artworkId, tracked);
     }
 }

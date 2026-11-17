@@ -6,7 +6,9 @@ namespace alignment
     /// <summary>
     /// After a station is aligned, drops a local (session-only) spatial anchor at its QR label and keeps the room
     /// hanging off it: corrects drift right at the artwork and recovers after tracking loss without a rescan.
-    /// Re-scanning replaces the anchor; unloading the room removes it. Nothing is saved or shared.
+    /// A re-scan replaces the anchor only once it has aligned (a rejected glimpse leaves it alone);
+    /// unloading the room removes it. Nothing is saved or shared.
+    /// Raises StationAnchorTracking whenever the anchor starts or stops tracking, so the aligner can ignore re-scans.
     /// </summary>
     public class StationAnchorer : MonoBehaviour
     {
@@ -21,10 +23,13 @@ namespace alignment
 
         [SerializeField] bool logAnchors = true;
 
-        string roomId;
-        Pose markerInRoom;
+        string roomId;           // room the current anchor belongs to
+        string artworkId;        // station the current anchor belongs to
+        Pose markerInRoom;       // its station's marker pose
+        string pendingRoomId;    // requested station, adopted once it has aligned
+        Pose pendingMarkerInRoom;
+        string lastRoomPoseId;   // room that lastRoomPose belongs to
         Pose lastRoomPose;
-        bool hasRoomPose;
 
         OVRSpatialAnchor anchor;
         float anchorCreatedAt;
@@ -52,25 +57,26 @@ namespace alignment
 
         void OnStationRequested(string requestedRoomId, ArtworkStation station, Transform marker)
         {
-            // A new scan: the aligner owns the pose until it has settled again.
-            DestroyAnchor();
-            roomId = requestedRoomId;
-            markerInRoom = station.MarkerPoseInRoom;
-            hasRoomPose = false;
+            // Keep the current anchor until the aligner reports this station as aligned; it may reject the scan.
+            pendingRoomId = requestedRoomId;
+            pendingMarkerInRoom = station.MarkerPoseInRoom;
         }
 
         void OnRoomAligned(string alignedRoomId, Pose roomPose)
         {
-            if (raising || alignedRoomId != roomId) return;
+            if (raising) return;
             lastRoomPose = roomPose;
-            hasRoomPose = true;
+            lastRoomPoseId = alignedRoomId;
         }
 
-        void OnStationAligned(string alignedRoomId, string artworkId)
+        void OnStationAligned(string alignedRoomId, string alignedArtworkId)
         {
-            if (alignedRoomId != roomId || !hasRoomPose) return;
+            if (alignedRoomId != pendingRoomId || lastRoomPoseId != alignedRoomId) return;
 
             DestroyAnchor();
+            roomId = pendingRoomId;
+            artworkId = alignedArtworkId;
+            markerInRoom = pendingMarkerInRoom;
             var markerWorld = RoomFrame.ToWorld(lastRoomPose, markerInRoom);
             var go = new GameObject($"StationAnchor {roomId}/{artworkId}");
             go.transform.SetPositionAndRotation(markerWorld.position, markerWorld.rotation);
@@ -85,10 +91,11 @@ namespace alignment
 
         void OnRoomUnloaded(string unloadedRoomId)
         {
+            if (unloadedRoomId == pendingRoomId) pendingRoomId = null;
+            if (unloadedRoomId == lastRoomPoseId) lastRoomPoseId = null;
             if (unloadedRoomId != roomId) return;
             DestroyAnchor();
             roomId = null;
-            hasRoomPose = false;
         }
 
         void Update()
@@ -116,6 +123,7 @@ namespace alignment
                 wasTracked = anchor.IsTracked;
                 if (logAnchors) Debug.Log(!wasTracked ? "[Anchor] Tracking lost" : everTracked ? "[Anchor] Tracking regained" : "[Anchor] Tracking started");
                 everTracked |= wasTracked;
+                core.EventSystem.RaiseStationAnchorTracking(roomId, artworkId, wasTracked);
             }
             if (!anchor.IsTracked) return;
 
@@ -125,6 +133,7 @@ namespace alignment
                 Quaternion.Angle(roomPose.rotation, lastRoomPose.rotation) < minAngleDelta) return;
 
             lastRoomPose = roomPose;
+            lastRoomPoseId = roomId;
             raising = true;
             try { core.EventSystem.RaiseRoomAligned(roomId, roomPose); }
             finally { raising = false; }
@@ -133,6 +142,8 @@ namespace alignment
         void DestroyAnchor()
         {
             if (anchor != null) Destroy(anchor.gameObject);
+            if (wasTracked) core.EventSystem.RaiseStationAnchorTracking(roomId, artworkId, false);
+            wasTracked = false;
             anchor = null;
             localized = false;
         }
