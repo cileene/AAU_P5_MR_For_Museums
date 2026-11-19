@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace stories
 {
-    /*
-    The story choices at a station. Visible once the station is aligned (StationContent activates this object),
-    hidden while a story plays, back a moment after it ends. Keep this object active; it toggles 'visuals'.
-    */
+    /// <summary>
+    /// The story choices at a station. Visible once the station is aligned (StationContent activates this object),
+    /// hidden while a story plays, back a moment after it ends. Keep this object active; it toggles 'visuals'.
+    /// </summary>
     
     public class StoryMenu : MonoBehaviour
     {
