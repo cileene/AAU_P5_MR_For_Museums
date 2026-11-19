@@ -57,5 +57,34 @@ namespace core
         public static event Action<string, string, bool> StationAnchorTracking;
         public static void RaiseStationAnchorTracking(string roomId, string artworkId, bool tracked) =>
             StationAnchorTracking?.Invoke(roomId, artworkId, tracked);
+
+        
+        // ---------------------------------------------------------------- Selection
+
+        /// <summary>
+        /// The head gaze rested on a selectable object long enough to select it.
+        /// </summary>
+        public static event Action<GameObject> GazeSelected;
+        public static void RaiseGazeSelected(GameObject target) => GazeSelected?.Invoke(target);
+
+        /// <summary>
+        /// Dwell progress on the gazed object (target, 0..1). Raised with 0 when the gaze leaves it.
+        /// </summary>
+        public static event Action<GameObject, float> GazeDwellProgress;
+        public static void RaiseGazeDwellProgress(GameObject target, float progress) => GazeDwellProgress?.Invoke(target, progress);
+
+        // ---------------------------------------------------------------- Stories
+
+        /// <summary>
+        /// A visitor picked a story at an artwork (artworkId, storyId).
+        /// </summary>
+        public static event Action<string, string> StoryRequested;
+        public static void RaiseStoryRequested(string artworkId, string storyId) => StoryRequested?.Invoke(artworkId, storyId);
+
+        /// <summary>
+        /// A story's Timeline reached its end (artworkId, storyId).
+        /// </summary>
+        public static event Action<string, string> StoryFinished;
+        public static void RaiseStoryFinished(string artworkId, string storyId) => StoryFinished?.Invoke(artworkId, storyId);
     }
 }
