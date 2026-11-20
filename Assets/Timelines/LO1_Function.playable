@@ -2014,8 +2014,8 @@ MonoBehaviour:
     m_Start: 22.911111179877217
     m_ClipIn: 0
     m_Asset: {fileID: -8178791391922908411}
-    m_Duration: 1.3333332538604736
-    m_TimeScale: 0.5
+    m_Duration: 2.2314813668713036
+    m_TimeScale: 0.30000000000000016
     m_ParentTrack: {fileID: 8238242221621682850}
     m_EaseInDuration: 0
     m_EaseOutDuration: 0
@@ -2076,7 +2076,7 @@ MonoBehaviour:
     m_Recordable: 0
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 1.5
+    m_PostExtrapolationTime: 0.60185188698917
     m_PreExtrapolationTime: 0
     m_DisplayName: Smell
   - m_Version: 1
