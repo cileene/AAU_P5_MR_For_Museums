@@ -9,7 +9,13 @@ public class PointerSetup : MonoBehaviour
     private GameObject _pointerScriptHolder;
     private GameObject _animationHandlerHolder;
     public LayerMask selectableLayer;
-    [SerializeField] private float outlineWidth = 10;
+    [SerializeField] private float outlineWidth = 20;
+    [SerializeField, Range(0f, 1f)] private float staticOutlineOpacity = 0.2f;
+
+    public float OutlineWidth
+    {
+        get => outlineWidth;
+    }
 
     private void Start()
     {
@@ -28,10 +34,11 @@ public class PointerSetup : MonoBehaviour
             var outline = obj.AddComponent<Outline>();
             print("added outline");
             outline.OutlineWidth = outlineWidth;
+            outline.OutlineColor = new Color(1f, 1f, 1f, staticOutlineOpacity);
             outline.enabled = false;
-            //var growingOutline = obj.AddComponent<GrowingOutline>();
-            //growingOutline.OutlineWidth = 0;
-            //growingOutline.enabled = false;
+            var growingOutline = obj.AddComponent<GrowingOutline>();
+            growingOutline.OutlineWidth = 0;
+            growingOutline.enabled = false;
         }
 
         _animationHandlerHolder.AddComponent<AnimationHandler>();

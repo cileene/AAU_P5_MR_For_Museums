@@ -12,8 +12,9 @@ public abstract class Raycaster : MonoBehaviour
     private Color _color;
 
     private float _pointedOnTimer = 0;
-    private int _completionOutlineWidth = 10;
-    private float _selectionCompletionOutline => (_pointedOnTimer/timeToSelect) * _completionOutlineWidth;
+
+    private float _selectionCompletionOutline => (_pointedOnTimer/timeToSelect) 
+                                                 * FindAnyObjectByType<PointerSetup>().OutlineWidth;
     
     private LayerMask _selectableLayer;
     
@@ -28,7 +29,6 @@ public abstract class Raycaster : MonoBehaviour
     protected virtual void Update()
     {
         RayCaster(GetRay());
-        print(_selectionCompletionOutline);
         
         if (_pointedOnTimer >= timeToSelect)
         {
@@ -54,6 +54,7 @@ public abstract class Raycaster : MonoBehaviour
             if (enabled)
             {
                 growingOutline.OutlineWidth = _selectionCompletionOutline;
+                //print($"Setting outline to: {_selectionCompletionOutline}");
             }
             else
             {
