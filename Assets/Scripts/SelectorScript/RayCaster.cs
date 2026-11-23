@@ -32,7 +32,7 @@ public abstract class Raycaster : MonoBehaviour
         
         if (_pointedOnTimer >= timeToSelect)
         {
-            EventManager.RaiseObjectSelected(_outlinedObject);
+            core.EventSystem.RaiseGazeSelected(_outlinedObject);
             _pointedOnTimer = 0;
         }
     }
