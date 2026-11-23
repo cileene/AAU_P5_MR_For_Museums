@@ -5,11 +5,10 @@ using UnityEngine.Playables;
 namespace stories
 {
 
-    /*
-    Plays this story's Timeline when it is requested at its station and reports when it ends.
-    PlayableDirector: Play On Awake OFF, Wrap Mode None. Keep this object active; the Timeline's
-    Activation Track shows and hides the Stage
-    */
+    /// <summary>
+    ///Plays this story's Timeline when it is requested at its station and reports when it ends.
+    /// PlayableDirector: Play On Awake OFF, Wrap Mode None. Keep this object active; the Timeline's Activation Track shows and hides the Stage
+    /// </summary>
 
     [RequireComponent(typeof(PlayableDirector))]
     public class StoryPlayer : MonoBehaviour
