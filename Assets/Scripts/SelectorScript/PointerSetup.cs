@@ -26,8 +26,12 @@ public class PointerSetup : MonoBehaviour
         foreach (var obj in FindSelectableObjects())
         {
             var outline = obj.AddComponent<Outline>();
+            print("added outline");
             outline.OutlineWidth = outlineWidth;
             outline.enabled = false;
+            //var growingOutline = obj.AddComponent<GrowingOutline>();
+            //growingOutline.OutlineWidth = 0;
+            //growingOutline.enabled = false;
         }
 
         _animationHandlerHolder.AddComponent<AnimationHandler>();

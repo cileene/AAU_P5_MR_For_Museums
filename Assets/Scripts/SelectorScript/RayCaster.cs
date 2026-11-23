@@ -8,7 +8,13 @@ public abstract class Raycaster : MonoBehaviour
     private GameObject _outlinedObject;
 
     [SerializeField] private int timeToSelect = 2;
+    
+    private Color _color;
+
     private float _pointedOnTimer = 0;
+    private int _completionOutlineWidth = 10;
+    private float _selectionCompletionOutline => (_pointedOnTimer/timeToSelect) * _completionOutlineWidth;
+    
     private LayerMask _selectableLayer;
     
 
@@ -22,6 +28,7 @@ public abstract class Raycaster : MonoBehaviour
     protected virtual void Update()
     {
         RayCaster(GetRay());
+        print(_selectionCompletionOutline);
         
         if (_pointedOnTimer >= timeToSelect)
         {
@@ -31,9 +38,28 @@ public abstract class Raycaster : MonoBehaviour
     }
     private void SetOutline(GameObject obj, bool enabled)
     {
-        if (obj != null && obj.TryGetComponent(out Outline outline))
+        if (obj == null) return;
+        if (obj.TryGetComponent(out Outline outline))
         {
             outline.enabled = enabled;
+        }
+
+    }
+
+    private void SetGrowingOutline(GameObject obj, bool enabled)
+    {
+        if (obj == null) return;
+        if (obj.TryGetComponent(out GrowingOutline growingOutline))
+        {
+            if (enabled)
+            {
+                growingOutline.OutlineWidth = _selectionCompletionOutline;
+            }
+            else
+            {
+                growingOutline.OutlineWidth = 0;
+            }
+            growingOutline.enabled = enabled;
         }
     }
 
@@ -45,20 +71,24 @@ public abstract class Raycaster : MonoBehaviour
             if (hitObject == _outlinedObject)
             {
                 _pointedOnTimer += Time.deltaTime;
+                SetGrowingOutline(_outlinedObject, true);
             }
             else
             {
+                _pointedOnTimer = 0;
                 SetOutline(_outlinedObject, false);
+                SetGrowingOutline(_outlinedObject, false);
                 _outlinedObject = hitObject;
                 SetOutline(_outlinedObject, true);
-                _pointedOnTimer = 0;
+                SetGrowingOutline(_outlinedObject, true);
             }
         }
         else
         {
-            SetOutline(_outlinedObject, false);
-            _outlinedObject = null;
             _pointedOnTimer = 0;
+            SetOutline(_outlinedObject, false);
+            SetGrowingOutline(_outlinedObject, false);
+            _outlinedObject = null;
         }
     }
 }
