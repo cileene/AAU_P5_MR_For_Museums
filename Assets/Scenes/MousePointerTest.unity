@@ -609,7 +609,8 @@ MonoBehaviour:
   selectableLayer:
     serializedVersion: 2
     m_Bits: 64
-  outlineWidth: 10
+  outlineWidth: 20
+  staticOutlineOpacity: 0.2
 --- !u!4 &907173098
 Transform:
   m_ObjectHideFlags: 0
