@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3b6d73882ae89456e90ecc4f62381c43
+guid: 3f0d052a1b3ec43918218d9ebd15b356
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6948448477980904680
-    second: WomanSmelling_0
+      213: -5934182891400203105
+    second: HeartGrow_Rococo_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -141,35 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WomanSmelling_0
+      name: HeartGrow_Rococo 1_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 842
-        width: 280
-        height: 280
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8ecc7268319dd6060800000000000000
-      internalID: 6948448477980904680
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: WomanSmelling_1
-      rect:
-        serializedVersion: 2
-        x: 280
-        y: 842
-        width: 280
-        height: 280
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -178,20 +156,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 544eeb1da5dd34f98a47c5c56f82661d
-      internalID: 640096829
+      spriteID: 00e70d9b7961b4fd7bfde3a124e05322
+      internalID: 1398209710
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_2
+      name: HeartGrow_Rococo 1_1
       rect:
         serializedVersion: 2
-        x: 560
-        y: 842
-        width: 280
-        height: 280
+        x: 198
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,20 +178,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 831998402c7d1481e8047573983314c0
-      internalID: 870716069
+      spriteID: 29c8a512337634892b65cb850ee3701f
+      internalID: 2015649323
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_3
+      name: HeartGrow_Rococo 1_2
       rect:
         serializedVersion: 2
-        x: 840
-        y: 842
-        width: 280
-        height: 280
+        x: 396
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,20 +200,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f9b8120e3852e44ffb62eec3d3991eb6
-      internalID: -1331320034
+      spriteID: 84a3a2ae9ca1441589f3bda7dbe10832
+      internalID: -1241398452
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_4
+      name: HeartGrow_Rococo 1_3
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 842
-        width: 280
-        height: 280
+        x: 594
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -244,20 +222,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a28d4efc3fb24db497e9a5a06c68e4f
-      internalID: 1263925324
+      spriteID: c4bfb5acbf3f242bf8b97d99ad358066
+      internalID: 738493886
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_5
+      name: HeartGrow_Rococo 1_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 562
-        width: 280
-        height: 280
+        x: 792
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -266,20 +244,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0c060b2e84094ce1b8a15cb953dc618
-      internalID: -1869330475
+      spriteID: 8426a758bfd314cf8b7ed8d30a632ee5
+      internalID: -1413453597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_6
+      name: HeartGrow_Rococo 1_5
       rect:
         serializedVersion: 2
-        x: 280
-        y: 562
-        width: 280
-        height: 280
+        x: 990
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -288,20 +266,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dae2fae8b1ef545f0bf43f9df2f1af33
-      internalID: -1215439363
+      spriteID: a2048d66437cb49dd971edf34bcfd14b
+      internalID: 1029716627
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_7
+      name: HeartGrow_Rococo 1_6
       rect:
         serializedVersion: 2
-        x: 560
-        y: 562
-        width: 280
-        height: 280
+        x: 1188
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -310,20 +288,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c7a17ded24934670b72ae1e2ff9a245
-      internalID: 762770232
+      spriteID: 331f03e636abe43e2abc6ad5f8e11332
+      internalID: 1136607233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_8
+      name: HeartGrow_Rococo 1_7
       rect:
         serializedVersion: 2
-        x: 840
-        y: 562
-        width: 280
-        height: 280
+        x: 1386
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -332,20 +310,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e9db1ddde7ac44528238f61e9afa310
-      internalID: -993843047
+      spriteID: 552040b26e1cf4393870a8ea70141da4
+      internalID: -654129873
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_9
+      name: HeartGrow_Rococo 1_8
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 562
-        width: 280
-        height: 280
+        x: 1584
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -354,20 +332,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d020eec16b98d41f0a95e4f200135418
-      internalID: -541268457
+      spriteID: 6d03e9cc942d949bb8cf4fd94e14c40f
+      internalID: 151494340
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_10
+      name: HeartGrow_Rococo 1_9
       rect:
         serializedVersion: 2
-        x: 0
-        y: 282
-        width: 280
-        height: 280
+        x: 1782
+        y: 397
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -376,108 +354,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3975e574cce2445179508c50d2ec4010
-      internalID: -404438043
+      spriteID: d0fe887a4ba0d47faae11c774748f4f2
+      internalID: -2002602685
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_11
-      rect:
-        serializedVersion: 2
-        x: 280
-        y: 282
-        width: 280
-        height: 280
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: adaf8960ca69943d2b5cfa250ddc97ae
-      internalID: 498220500
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: WomanSmelling_12
-      rect:
-        serializedVersion: 2
-        x: 560
-        y: 282
-        width: 280
-        height: 280
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 31988aa4699c34fa1bbbe3669fb59038
-      internalID: -21752491
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: WomanSmelling_13
-      rect:
-        serializedVersion: 2
-        x: 840
-        y: 282
-        width: 280
-        height: 280
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2f56e858cc6584b0e875b89f6a3897e7
-      internalID: -1199485210
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: WomanSmelling_14
-      rect:
-        serializedVersion: 2
-        x: 1120
-        y: 282
-        width: 280
-        height: 280
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6732154a4a05842be977dacb2d057e73
-      internalID: 535660878
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: WomanSmelling_15
+      name: HeartGrow_Rococo 1_10
       rect:
         serializedVersion: 2
         x: 0
-        y: 2
-        width: 280
-        height: 280
+        y: 1
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -486,20 +376,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b109b5f39d0694c5bae20e04f981b365
-      internalID: -528294978
+      spriteID: 3f7fcd0d90c7341a8bc8eb1d58350e6c
+      internalID: 1638725475
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_16
+      name: HeartGrow_Rococo 1_11
       rect:
         serializedVersion: 2
-        x: 280
-        y: 2
-        width: 280
-        height: 280
+        x: 198
+        y: 1
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -508,20 +398,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6a4d852ddd3c49f28503fbf9eb955a1
-      internalID: -355498623
+      spriteID: a3b2496b012f1499499f0cbac69faf26
+      internalID: -811909254
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_17
+      name: HeartGrow_Rococo 1_12
       rect:
         serializedVersion: 2
-        x: 560
-        y: 2
-        width: 280
-        height: 280
+        x: 396
+        y: 1
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -530,20 +420,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ea9f8f66659f4814b2cb8268a199476
-      internalID: -1502177970
+      spriteID: b3e3c7edf243641408bb6d79c5131192
+      internalID: -1969009652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_18
+      name: HeartGrow_Rococo 1_13
       rect:
         serializedVersion: 2
-        x: 840
-        y: 2
-        width: 280
-        height: 280
+        x: 594
+        y: 1
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -552,20 +442,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 726adb376912841d8b449c2620896eca
-      internalID: -1391909377
+      spriteID: ba008c6742347483a839c355c54765f3
+      internalID: 73300509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WomanSmelling_19
+      name: HeartGrow_Rococo 1_14
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 2
-        width: 280
-        height: 280
+        x: 792
+        y: 1
+        width: 198
+        height: 396
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -574,8 +464,118 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2bb1c4b7897b04e7aac7abee8ce87bac
-      internalID: -47463160
+      spriteID: 92d8826a84ec3440fa93eb754d03cf86
+      internalID: 223398858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeartGrow_Rococo 1_15
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 1
+        width: 198
+        height: 396
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5ed0b2d2ef164ea492939043761b90d
+      internalID: 84094362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeartGrow_Rococo 1_16
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1
+        width: 198
+        height: 396
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dd85eae85a214d7084070d59328a236
+      internalID: 1527930932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeartGrow_Rococo 1_17
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 1
+        width: 198
+        height: 396
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f539a5c2181584ef4b82ffef4b772680
+      internalID: -1272971982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeartGrow_Rococo 1_18
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1
+        width: 198
+        height: 396
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a81bbf6ddcf164fbdb277eaab9960a90
+      internalID: -13033411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeartGrow_Rococo 1_19
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 1
+        width: 198
+        height: 396
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cef775de7525e4882802d1c60bbb4c84
+      internalID: 1904613625
       vertices: []
       indices: 
       edges: []
@@ -584,7 +584,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 6debecab0277f4effb4ff30696130f5b
+    spriteID: 64ba956c1ba8b4e099df80ff268e153d
     internalID: 0
     vertices: []
     indices: 
@@ -594,28 +594,28 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":4.0},"gridSpriteSize":{"x":280.0,"y":280.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":10.0,"y":2.0},"gridSpriteSize":{"x":198.0,"y":396.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      WomanSmelling_0: 6948448477980904680
-      WomanSmelling_1: 640096829
-      WomanSmelling_10: -404438043
-      WomanSmelling_11: 498220500
-      WomanSmelling_12: -21752491
-      WomanSmelling_13: -1199485210
-      WomanSmelling_14: 535660878
-      WomanSmelling_15: -528294978
-      WomanSmelling_16: -355498623
-      WomanSmelling_17: -1502177970
-      WomanSmelling_18: -1391909377
-      WomanSmelling_19: -47463160
-      WomanSmelling_2: 870716069
-      WomanSmelling_3: -1331320034
-      WomanSmelling_4: 1263925324
-      WomanSmelling_5: -1869330475
-      WomanSmelling_6: -1215439363
-      WomanSmelling_7: 762770232
-      WomanSmelling_8: -993843047
-      WomanSmelling_9: -541268457
+      HeartGrow_Rococo 1_0: 1398209710
+      HeartGrow_Rococo 1_1: 2015649323
+      HeartGrow_Rococo 1_10: 1638725475
+      HeartGrow_Rococo 1_11: -811909254
+      HeartGrow_Rococo 1_12: -1969009652
+      HeartGrow_Rococo 1_13: 73300509
+      HeartGrow_Rococo 1_14: 223398858
+      HeartGrow_Rococo 1_15: 84094362
+      HeartGrow_Rococo 1_16: 1527930932
+      HeartGrow_Rococo 1_17: -1272971982
+      HeartGrow_Rococo 1_18: -13033411
+      HeartGrow_Rococo 1_19: 1904613625
+      HeartGrow_Rococo 1_2: -1241398452
+      HeartGrow_Rococo 1_3: 738493886
+      HeartGrow_Rococo 1_4: -1413453597
+      HeartGrow_Rococo 1_5: 1029716627
+      HeartGrow_Rococo 1_6: 1136607233
+      HeartGrow_Rococo 1_7: -654129873
+      HeartGrow_Rococo 1_8: 151494340
+      HeartGrow_Rococo 1_9: -2002602685
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
