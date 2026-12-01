@@ -64,7 +64,9 @@ Shader "Custom/Outline Fill" {
 
         float3 normal = any(input.smoothNormal) ? input.smoothNormal : input.normal;
         float3 viewPosition = UnityObjectToViewPos(input.vertex);
-        float3 viewNormal = normalize(mul((float3x3)UNITY_MATRIX_IT_MV, normal));
+        // Transform as a direction (not as a normal) so it follows non-uniform scale: on a thin slab the outline
+        // grows sideways instead of into the slab's depth. Same result as before on uniformly scaled objects.
+        float3 viewNormal = normalize(mul((float3x3)UNITY_MATRIX_MV, normal));
 
         output.position = UnityViewToClipPos(viewPosition + viewNormal * -viewPosition.z * _OutlineWidth / 1000.0);
         output.color = _OutlineColor;
