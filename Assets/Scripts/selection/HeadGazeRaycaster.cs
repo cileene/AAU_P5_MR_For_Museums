@@ -4,7 +4,7 @@ namespace selection
 {
     /// <summary>
     /// Head-gaze ray source for the Raycaster (dwell-to-select + outline): a ray from the centre of view, straight ahead.
-    /// Place on any GameObject in the scene next to a PointerSetup (the Raycaster reads the selectable layer from it).
+    /// Place on any GameObject in the scene and set its Selectable Layer in the Inspector.
     /// </summary>
     public class HeadGazeRaycaster : Raycaster
     {

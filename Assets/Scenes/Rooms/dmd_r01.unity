@@ -832,6 +832,7 @@ GameObject:
   - component: {fileID: 60174457}
   - component: {fileID: 60174456}
   - component: {fileID: 60174455}
+  - component: {fileID: 60174459}
   m_Layer: 6
   m_Name: Backing
   m_TagString: Untagged
@@ -950,6 +951,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 60174453}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &60174459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60174453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c320e069309e4fa590c7f212713efda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::selection.GazeOutline
+  maxWidth: 40
+  staticOpacity: 0.6
 --- !u!1 &69611357
 GameObject:
   m_ObjectHideFlags: 0
@@ -13500,6 +13515,7 @@ GameObject:
   - component: {fileID: 596300465}
   - component: {fileID: 596300464}
   - component: {fileID: 596300463}
+  - component: {fileID: 596300467}
   m_Layer: 6
   m_Name: Backing
   m_TagString: Untagged
@@ -13618,6 +13634,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 596300461}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &596300467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596300461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c320e069309e4fa590c7f212713efda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::selection.GazeOutline
+  maxWidth: 40
+  staticOpacity: 0.6
 --- !u!1 &597110042
 GameObject:
   m_ObjectHideFlags: 0
@@ -28476,6 +28506,7 @@ GameObject:
   - component: {fileID: 1750431897}
   - component: {fileID: 1750431896}
   - component: {fileID: 1750431895}
+  - component: {fileID: 1750431899}
   m_Layer: 6
   m_Name: Backing
   m_TagString: Untagged
@@ -28594,6 +28625,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1750431893}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1750431899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750431893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c320e069309e4fa590c7f212713efda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::selection.GazeOutline
+  maxWidth: 40
+  staticOpacity: 0.6
 --- !u!1 &1758658100
 GameObject:
   m_ObjectHideFlags: 0

@@ -1138,8 +1138,8 @@ MonoBehaviour:
   selectableLayer:
     serializedVersion: 2
     m_Bits: 64
-  outlineWidth: 10
-  staticOutlineOpacity: 0.2
+  outlineWidth: 40
+  staticOutlineOpacity: 0.6
 --- !u!1 &638922120
 GameObject:
   m_ObjectHideFlags: 0
@@ -2240,6 +2240,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03e6551404ffe4e959234314402909da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::selection.HeadGazeRaycaster
+  selectableLayer:
+    serializedVersion: 2
+    m_Bits: 64
   timeToSelect: 2
   head: {fileID: 0}
   deviceOnly: 1
