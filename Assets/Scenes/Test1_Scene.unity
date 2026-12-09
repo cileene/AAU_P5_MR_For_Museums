@@ -1038,8 +1038,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::alignment.StationAligner
   lockWhileAnchored: 1
-  settleSeconds: 2
-  minSamples: 30
+  settleSeconds: 1
+  minSamples: 20
   maxWaitSeconds: 8
   maxDistance: 0.9
   maxViewAngle: 35
