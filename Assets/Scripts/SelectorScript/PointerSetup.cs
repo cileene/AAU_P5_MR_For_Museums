@@ -9,7 +9,8 @@ public class PointerSetup : MonoBehaviour
     private GameObject _pointerScriptHolder;
     private GameObject _animationHandlerHolder;
     public LayerMask selectableLayer;
-    [SerializeField] private float outlineWidth = 10;
+    [SerializeField] private float outlineWidth = 40;
+    [SerializeField, Range(0f, 1f)] private float staticOutlineOpacity = 0.6f;
 
     private void Start()
     {
@@ -25,20 +26,19 @@ public class PointerSetup : MonoBehaviour
         
         foreach (var obj in FindSelectableObjects())
         {
-            var outline = obj.AddComponent<Outline>();
-            print("added outline");
-            outline.OutlineWidth = outlineWidth;
-            outline.enabled = false;
-            //var growingOutline = obj.AddComponent<GrowingOutline>();
-            //growingOutline.OutlineWidth = 0;
-            //growingOutline.enabled = false;
+            if (obj.TryGetComponent<selection.GazeOutline>(out _)) continue; // already set up in its scene
+            if (!obj.TryGetComponent<Outline>(out _)) obj.AddComponent<Outline>();
+            if (!obj.TryGetComponent<GrowingOutline>(out _)) obj.AddComponent<GrowingOutline>();
+            var outline = obj.AddComponent<selection.GazeOutline>();
+            outline.maxWidth = outlineWidth;
+            outline.staticOpacity = staticOutlineOpacity;
         }
 
         _animationHandlerHolder.AddComponent<AnimationHandler>();
-        
+
         if (inputIsMouse)
         {
-            _pointerScriptHolder.AddComponent<MouseRaycaster>();
+            _pointerScriptHolder.AddComponent<MouseRaycaster>().selectableLayer = selectableLayer;
         }
         else
         {

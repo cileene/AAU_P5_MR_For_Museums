@@ -59,7 +59,7 @@ namespace authoring
         [SerializeField] float occluderMargin = 0.004f;
 
         [Tooltip("Invisible material that hides virtual content behind it. Created on Build if empty " +
-                 "(shader Meta/MRUK/MixedReality/InvisibleOccluder, Render Queue 2000).")]
+                 "(shader MuseumGuide/VitrineOccluder, Render Queue 2000).")]
         [SerializeField] Material occluderMaterial;
 
         [Tooltip("Material for the grey look while authoring. Empty = the default material, filled in on Build.")]
@@ -174,12 +174,23 @@ namespace authoring
         }
 
 #if UNITY_EDITOR
-        const string OccluderShaderName = "Meta/MRUK/MixedReality/InvisibleOccluder";
+        const string OccluderShaderName = "MuseumGuide/VitrineOccluder";
         const string OccluderMaterialPath = "Assets/Materials/VitrineOccluder.mat";
 
         void EnsureOccluderMaterial()
         {
-            if (occluderMaterial != null) return;
+            if (occluderMaterial != null)
+            {
+                // Repoint older materials (MRUK's InvisibleOccluder rendered pink on the headset).
+                var current = Shader.Find(OccluderShaderName);
+                if (current != null && occluderMaterial.shader != current)
+                {
+                    occluderMaterial.shader = current;
+                    occluderMaterial.renderQueue = 2000;
+                    UnityEditor.EditorUtility.SetDirty(occluderMaterial);
+                }
+                return;
+            }
 
             occluderMaterial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(OccluderMaterialPath);
             if (occluderMaterial == null)
@@ -187,7 +198,7 @@ namespace authoring
                 var shader = Shader.Find(OccluderShaderName);
                 if (shader == null)
                 {
-                    Debug.LogError($"[Authoring] Shader '{OccluderShaderName}' not found. Is MRUK installed?", this);
+                    Debug.LogError($"[Authoring] Shader '{OccluderShaderName}' not found (Assets/Shaders/VitrineOccluder.shader).", this);
                     return;
                 }
                 if (!UnityEditor.AssetDatabase.IsValidFolder("Assets/Materials"))

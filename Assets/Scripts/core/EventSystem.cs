@@ -62,7 +62,7 @@ namespace core
         // ---------------------------------------------------------------- Selection
 
         /// <summary>
-        /// The head gaze rested on a selectable object long enough to select it.
+        /// The gaze pointer (head gaze on device, mouse in the Editor) rested on a selectable object long enough to select it.
         /// </summary>
         public static event Action<GameObject> GazeSelected;
         public static void RaiseGazeSelected(GameObject target) => GazeSelected?.Invoke(target);

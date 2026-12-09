@@ -57,7 +57,7 @@ public class Outline : MonoBehaviour {
   private Mode outlineMode;
 
   [SerializeField]
-  private Color outlineColor = new Color(255f,255f,255f, 0f);
+  private Color outlineColor = new Color(0,255f,255f, 0f);
 
   [SerializeField, Range(0f, 10f)]
   private float outlineWidth = 2f;

@@ -5,12 +5,12 @@ public class AnimationHandler : MonoBehaviour
 {
     private void OnEnable()
     {
-        EventManager.ObjectSelected += ObjectSelected;
+        core.EventSystem.GazeSelected += ObjectSelected;
     }
 
     private void OnDisable()
     {
-        EventManager.ObjectSelected -= ObjectSelected;
+        core.EventSystem.GazeSelected -= ObjectSelected;
     }
 
     private void ObjectSelected(GameObject obj)

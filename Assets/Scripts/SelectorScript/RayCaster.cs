@@ -1,94 +1,53 @@
-using System;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Events;
 
+/// <summary>
+/// Dwell-to-select. Casts a ray each frame and only raises events: GazeDwellProgress (0..1, 0 when the gaze leaves)
+/// and GazeSelected once the dwell completes. Visual feedback (outline) listens to those events.
+/// </summary>
 public abstract class Raycaster : MonoBehaviour
 {
-    private GameObject _outlinedObject;
+    [Tooltip("Layers that can be gazed at and selected.")]
+    public LayerMask selectableLayer;
 
-    [SerializeField] private int timeToSelect = 2;
-    
-    private Color _color;
+    [Tooltip("Seconds of dwell before the object is selected.")]
+    [SerializeField] float timeToSelect = 2f;
 
-    private float _pointedOnTimer = 0;
-    private int _completionOutlineWidth = 10;
-    private float _selectionCompletionOutline => (_pointedOnTimer/timeToSelect) * _completionOutlineWidth;
-    
-    private LayerMask _selectableLayer;
-    
+    GameObject target;
+    float timer;
 
     protected abstract Ray GetRay();
 
-    protected void Start()
+    void Start()
     {
-        _selectableLayer = FindAnyObjectByType<PointerSetup>().selectableLayer;
+        if (selectableLayer == 0) Debug.LogWarning($"[Selection] '{name}' has no Selectable Layer set, nothing can be selected", this);
     }
 
     protected virtual void Update()
     {
-        RayCaster(GetRay());
-        print(_selectionCompletionOutline);
-        
-        if (_pointedOnTimer >= timeToSelect)
-        {
-            EventManager.RaiseObjectSelected(_outlinedObject);
-            _pointedOnTimer = 0;
-        }
-    }
-    private void SetOutline(GameObject obj, bool enabled)
-    {
-        if (obj == null) return;
-        if (obj.TryGetComponent(out Outline outline))
-        {
-            outline.enabled = enabled;
-        }
+        var hitObject = Physics.Raycast(GetRay(), out var hit, Mathf.Infinity, selectableLayer) ? hit.transform.gameObject : null;
 
-    }
-
-    private void SetGrowingOutline(GameObject obj, bool enabled)
-    {
-        if (obj == null) return;
-        if (obj.TryGetComponent(out GrowingOutline growingOutline))
+        if (hitObject != target)
         {
-            if (enabled)
-            {
-                growingOutline.OutlineWidth = _selectionCompletionOutline;
-            }
-            else
-            {
-                growingOutline.OutlineWidth = 0;
-            }
-            growingOutline.enabled = enabled;
+            if (target != null) core.EventSystem.RaiseGazeDwellProgress(target, 0f);
+            target = hitObject;
+            timer = 0f;
+        }
+        if (target == null) return;
+
+        timer += Time.deltaTime;
+        core.EventSystem.RaiseGazeDwellProgress(target, Mathf.Clamp01(timer / timeToSelect));
+
+        if (timer >= timeToSelect)
+        {
+            core.EventSystem.RaiseGazeSelected(target);
+            timer = 0f;
         }
     }
 
-    private void RayCaster(Ray ray)
+    void OnDisable()
     {
-        if (Physics.Raycast(ray, out RaycastHit hit, math.INFINITY, layerMask: _selectableLayer))
-        {
-            GameObject hitObject = hit.transform.gameObject;
-            if (hitObject == _outlinedObject)
-            {
-                _pointedOnTimer += Time.deltaTime;
-                SetGrowingOutline(_outlinedObject, true);
-            }
-            else
-            {
-                _pointedOnTimer = 0;
-                SetOutline(_outlinedObject, false);
-                SetGrowingOutline(_outlinedObject, false);
-                _outlinedObject = hitObject;
-                SetOutline(_outlinedObject, true);
-                SetGrowingOutline(_outlinedObject, true);
-            }
-        }
-        else
-        {
-            _pointedOnTimer = 0;
-            SetOutline(_outlinedObject, false);
-            SetGrowingOutline(_outlinedObject, false);
-            _outlinedObject = null;
-        }
+        if (target != null) core.EventSystem.RaiseGazeDwellProgress(target, 0f);
+        target = null;
+        timer = 0f;
     }
 }
